@@ -72,7 +72,8 @@ class AppointmentService {
           .sort({ appointmentDate: -1 })
           .skip(parseInt(skip))
           .limit(parseInt(limit))
-          .select("-__v"),
+          .select("-__v")
+          .lean(),
         Appointment.countDocuments(filter),
       ]);
 

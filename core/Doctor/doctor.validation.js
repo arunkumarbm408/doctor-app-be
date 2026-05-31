@@ -1,18 +1,5 @@
 import Joi from "joi";
-
-const uploadUrl = Joi.string()
-  .uri({ scheme: ["https"] })
-  .custom((value, helpers) => {
-    try {
-      const host = new URL(value).hostname;
-      if (host === "res.cloudinary.com") {
-        return value;
-      }
-    } catch {
-      return helpers.error("string.uri");
-    }
-    return helpers.message("URL must be a Cloudinary secure URL");
-  });
+import { cloudinaryUrl } from "../../utils/validation.js";
 
 const slotSchema = Joi.object({
   day: Joi.string()
@@ -46,8 +33,8 @@ export const updateDoctorProfileSchema = Joi.object({
   about: Joi.string().allow("").optional(),
   qualifications: Joi.array().items(Joi.string().trim()).optional(),
   availabilitySlots: Joi.array().items(slotSchema).optional(),
-  profileImageUrl: uploadUrl.allow("").optional(),
-  documentUrls: Joi.array().items(uploadUrl).max(5).optional(),
+  profileImageUrl: cloudinaryUrl.allow("").optional(),
+  documentUrls: Joi.array().items(cloudinaryUrl).max(5).optional(),
 });
 
 export const availabilitySlotsSchema = Joi.object({
@@ -55,11 +42,11 @@ export const availabilitySlotsSchema = Joi.object({
 });
 
 export const profileImageUploadSchema = Joi.object({
-  downloadUrl: uploadUrl.required(),
+  downloadUrl: cloudinaryUrl.required(),
 });
 
 export const certificateUploadSchema = Joi.object({
-  downloadUrls: Joi.array().items(uploadUrl).min(1).max(5).required(),
+  downloadUrls: Joi.array().items(cloudinaryUrl).min(1).max(5).required(),
 });
 
 export const updateAppointmentStatusSchema = Joi.object({

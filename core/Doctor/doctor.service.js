@@ -274,9 +274,10 @@ class DoctorService {
         Doctor.find(filter)
           .populate("user", "name email phone")
           .select("-documents -__v")
+          .sort({ averageRating: -1, createdAt: -1 })
           .skip(skip)
           .limit(limit)
-          .sort({ averageRating: -1, createdAt: -1 }),
+          .lean(),
         Doctor.countDocuments(filter),
       ]);
 
@@ -290,7 +291,7 @@ class DoctorService {
   async getDoctorById(req, res) {
     try {
       const [doctor, bookedSlots] = await Promise.all([
-        Doctor.findById(req.params.id).populate("user", "name email phone").select("-documents -__v"),
+        Doctor.findById(req.params.id).populate("user", "name email phone").select("-documents -__v").lean(),
         Appointment.find({ doctor: req.params.id, status: { $nin: ["Rejected", "Cancelled"] } })
           .select("appointmentDate timeSlot")
           .sort({ appointmentDate: 1 })
@@ -322,7 +323,8 @@ class DoctorService {
           .sort({ appointmentDate: 1, timeSlot: 1 })
           .skip(parseInt(skip))
           .limit(parseInt(limit))
-          .select("-__v"),
+          .select("-__v")
+          .lean(),
         Appointment.countDocuments(filter),
       ]);
 

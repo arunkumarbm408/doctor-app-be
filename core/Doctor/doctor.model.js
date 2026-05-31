@@ -68,4 +68,7 @@ const doctorSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+doctorSchema.index({ isApproved: 1, specialization: 1, location: 1 });
+doctorSchema.index({ isApproved: 1, averageRating: -1 });
+
 export default mongoose.model("Doctor", doctorSchema);

@@ -88,7 +88,8 @@ class PaymentService {
           .sort({ createdAt: -1 })
           .skip(parseInt(skip))
           .limit(parseInt(limit))
-          .select("-__v"),
+          .select("-__v")
+          .lean(),
         Payment.countDocuments({ patient: req.user._id }),
       ]);
 
@@ -115,7 +116,8 @@ class PaymentService {
           .sort({ createdAt: -1 })
           .skip(parseInt(skip))
           .limit(parseInt(limit))
-          .select("-__v"),
+          .select("-__v")
+          .lean(),
         Payment.countDocuments(filter),
       ]);
 
@@ -174,7 +176,8 @@ class PaymentService {
         .populate("patient", "name email")
         .populate({ path: "doctor", populate: { path: "user", select: "name" } })
         .populate("appointment", "appointmentDate timeSlot status paymentStatus")
-        .select("-__v");
+        .select("-__v")
+        .lean();
 
       if (!payment) return res.status(404).json({ status: "fail", message: "Payment not found" });
 

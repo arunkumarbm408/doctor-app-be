@@ -47,7 +47,8 @@ class AdminService {
           .sort({ createdAt: -1 })
           .skip(parseInt(skip))
           .limit(parseInt(limit))
-          .select("-__v"),
+          .select("-__v")
+          .lean(),
         User.countDocuments(filter),
       ]);
 
@@ -94,7 +95,8 @@ class AdminService {
           .sort({ createdAt: -1 })
           .skip(parseInt(skip))
           .limit(parseInt(limit))
-          .select("-__v"),
+          .select("-__v")
+          .lean(),
         Doctor.countDocuments(filter),
       ]);
 
@@ -242,7 +244,8 @@ class AdminService {
           .sort({ createdAt: -1 })
           .skip(parseInt(skip))
           .limit(parseInt(limit))
-          .select("-__v"),
+          .select("-__v")
+          .lean(),
         Appointment.countDocuments(filter),
       ]);
 
@@ -267,7 +270,8 @@ class AdminService {
           .sort({ createdAt: -1 })
           .skip(parseInt(skip))
           .limit(parseInt(limit))
-          .select("-__v"),
+          .select("-__v")
+          .lean(),
         Payment.countDocuments(filter),
       ]);
 

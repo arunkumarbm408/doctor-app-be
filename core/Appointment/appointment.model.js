@@ -25,4 +25,8 @@ const appointmentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+appointmentSchema.index({ doctor: 1, appointmentDate: 1 });
+appointmentSchema.index({ patient: 1, createdAt: -1 });
+appointmentSchema.index({ doctor: 1, patient: 1, appointmentDate: 1 });
+
 export default mongoose.model("Appointment", appointmentSchema);

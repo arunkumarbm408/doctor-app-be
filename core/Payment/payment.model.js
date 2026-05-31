@@ -27,4 +27,7 @@ const paymentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+paymentSchema.index({ patient: 1, createdAt: -1 });
+paymentSchema.index({ doctor: 1, createdAt: -1 });
+
 export default mongoose.model("Payment", paymentSchema);

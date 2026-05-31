@@ -1,18 +1,5 @@
 import Joi from "joi";
-
-const uploadUrl = Joi.string()
-  .uri({ scheme: ["https"] })
-  .custom((value, helpers) => {
-    try {
-      const host = new URL(value).hostname;
-      if (host === "res.cloudinary.com") {
-        return value;
-      }
-    } catch {
-      return helpers.error("string.uri");
-    }
-    return helpers.message("URL must be a Cloudinary secure URL");
-  });
+import { cloudinaryUrl } from "../../utils/validation.js";
 
 export const registerSchema = Joi.object({
   name: Joi.string().trim().min(2).max(100).required(),
@@ -35,8 +22,8 @@ export const doctorRegisterSchema = Joi.object({
   location: Joi.string().trim().allow("").optional(),
   licenseNumber: Joi.string().trim().allow("").optional(),
   about: Joi.string().trim().allow("").optional(),
-  profileImageUrl: uploadUrl.allow("").optional(),
-  documentUrls: Joi.array().items(uploadUrl).max(5).optional(),
+  profileImageUrl: cloudinaryUrl.allow("").optional(),
+  documentUrls: Joi.array().items(cloudinaryUrl).max(5).optional(),
 });
 
 export const loginSchema = Joi.object({
