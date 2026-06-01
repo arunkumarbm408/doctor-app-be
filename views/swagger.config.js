@@ -5,11 +5,11 @@ dotenv.config();
 
 const doc = {
   info: {
-    app_version: process.env.app_version ?? "1.0.0",
+    app_version: process.env.APP_VERSION ?? "1.0.0",
     title: "Doctor Booking API",
     description: "Complete REST API for the Doctor Appointment Booking System. Supports patient registration, doctor profiles, appointment booking, availability management, and payment tracking.",
   },
-  host: process.env.swagger_host_url || "localhost:5001",
+  host: process.env.SWAGGER_HOST_URL || "localhost:5001",
   basePath: "/",
   schemes: ["https", "http"],
   consumes: ["application/json", "application/x-www-form-urlencoded"],

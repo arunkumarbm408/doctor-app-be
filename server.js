@@ -48,7 +48,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.get("/", (_req, res) => {
-  res.json({ status: "success", message: "Welcome to the Doctor Booking API", docs: "/api-doc", version: process.env.app_version || "1.0.0" });
+  res.json({ status: "success", message: "Welcome to the Doctor Booking API", docs: "/api-doc", version: process.env.APP_VERSION || "1.0.0" });
 });
 app.use("/api", routes);
 app.use("/api-doc", auth, swaggerUi.serve, swaggerUi.setup(swaggerFile));
